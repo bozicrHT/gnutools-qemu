@@ -4414,7 +4414,6 @@ static int decode_nanomips_32_48_opc(CPUMIPSState *env, DisasContext *ctx)
             case NM_BLTC:
                 if (rs != 0 && rt != 0 && rs == rt) {
                     /* NOP */
-                    ctx->hflags |= MIPS_HFLAG_FBNSLOT;
                 } else {
                     gen_compute_compact_branch_nm(ctx, OPC_BLTC, rs, rt, s);
                 }
@@ -4422,7 +4421,6 @@ static int decode_nanomips_32_48_opc(CPUMIPSState *env, DisasContext *ctx)
             case NM_BLTUC:
                 if (rs == 0 || rs == rt) {
                     /* NOP */
-                    ctx->hflags |= MIPS_HFLAG_FBNSLOT;
                 } else {
                     gen_compute_compact_branch_nm(ctx, OPC_BLTUC, rs, rt, s);
                 }
